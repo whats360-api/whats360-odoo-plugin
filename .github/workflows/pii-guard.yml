@@ -1,0 +1,35 @@
+name: pii-guard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  banned-numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on a banned personal number
+        env:
+          BANNED_NUMBERS: ${{ secrets.BANNED_NUMBERS }}
+        run: |
+          set -uo pipefail
+          if [ -z "${BANNED_NUMBERS:-}" ]; then
+            echo "::error::BANNED_NUMBERS secret is not set for this repository."
+            exit 1
+          fi
+          found=0
+          while IFS= read -r raw; do
+            n="$(printf '%s' "$raw" | tr -cd '0-9')"
+            [ -z "$n" ] && continue
+            if grep -rIlF --exclude-dir=.git -e "$n" . ; then
+              echo "::error::a banned personal number was found in the files above"
+              found=1
+            fi
+            if find . -path ./.git -prune -o -name "*${n}*" -print | grep -q . ; then
+              echo "::error::a banned personal number appears in a file name"
+              found=1
+            fi
+          done <<< "$BANNED_NUMBERS"
+          if [ "$found" -ne 0 ]; then exit 1; fi
+          echo "pii-guard: clean"
