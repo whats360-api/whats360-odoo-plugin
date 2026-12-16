@@ -37,10 +37,10 @@ each one lives.
 | --- | --- |
 | Registered at | 16 Dec 2026, 12:27 EET |
 | URL submitted | ssh://git@github.com/whats360-api/whats360-odoo-plugin.git#19.0 |
-| Status | Draft |
-| Scan | not run |
-| Published listing | none (apps.odoo.com > Apps I registered returns "No Apps found") |
-| Public listing URL | none yet, a listing does not exist until a scan and a publication |
+| Status | Active (scan done 16 Dec 2026, 12:42 EET) |
+| Scan | run 16 Dec 2026, 12:40 EET, queued then completed, no warning shown on the dashboard |
+| Published listing | published 16 Dec 2026, 12:42 EET ("This module is currently published") |
+| Public listing URL | https://apps.odoo.com/apps/modules/19.0/whats360_order_alerts |
 
 ### Verification done before any publication
 
@@ -60,14 +60,22 @@ delivery log.
 
 | Version | Date (EET) | Status | Notes |
 | --- | --- | --- | --- |
-| 19.0.1.0.0 | 16 Dec 2026 | Draft repository, not published | First build, live test passed |
+| 19.0.1.0.0 | 16 Dec 2026 | Published on Odoo Apps, free | First build, live test passed, scan clean |
+
+### Repository guard
+
+`.github/workflows/pii-guard.yml` fails a push that contains a banned personal number. The list
+lives in the repository secret `BANNED_NUMBERS` (added 16 Dec 2026, value never written anywhere
+else). Runs #1 and #2 failed because the secret did not exist yet; runs #3 and #4 on commit
+6ff00da completed successfully. `scripts/pii-guard.sh` and `.githooks/pre-commit` do the same
+check before a commit; enable the hook with `git config core.hooksPath .githooks`.
 
 ### Still open
 
-- Scan the repository on apps.odoo.com (not run, waiting for the user's go-ahead).
-- Publish the listing (needs the user's approval of the listing text).
 - Account address still the default "Charlotte, United States"; changing it to Egypt needs the
   real business address fields (phone, city, street, zip).
+- The cover image on the store page is the settings screenshot (first entry in the manifest
+  `images`); reorder if the lead-form screenshot should be the cover.
 
 ### Secrets map
 
