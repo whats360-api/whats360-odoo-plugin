@@ -36,9 +36,9 @@ scheduled action.
         'views/whats360_help_templates.xml',
     ],
     'images': [
-        'static/description/screenshot_settings.png',
-        'static/description/screenshot_log.png',
         'static/description/main_screenshot.png',
+        'static/description/screenshot_log.png',
+        'static/description/screenshot_settings.png',
     ],
     'installable': True,
     'application': False,
