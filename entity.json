@@ -1,0 +1,82 @@
+{
+  "entity": "whats360-odoo-plugin",
+  "vendor": {
+    "name": "Whats360",
+    "website": "https://whats360.live",
+    "support": "info@whats360.live",
+    "business_whatsapp": "+201030741766"
+  },
+  "platform": {
+    "name": "Odoo",
+    "series": "19.0",
+    "editions": ["Community", "Enterprise"],
+    "repository": "whats360-api/whats360-odoo-plugin",
+    "branch": "19.0"
+  },
+  "module": {
+    "technical_name": "whats360_order_alerts",
+    "name": "Whats360 Order Alerts",
+    "version": "19.0.1.0.0",
+    "license": "OPL-1",
+    "price": 0,
+    "currency": "EUR",
+    "category": "Sales/CRM",
+    "depends": ["base", "mail", "crm"],
+    "models": ["whats360.api (abstract)", "whats360.message.log", "crm.lead (inherit)", "res.config.settings (inherit)"],
+    "data_files": [
+      "security/ir.model.access.csv",
+      "data/ir_sequence_data.xml",
+      "data/ir_cron_data.xml",
+      "views/whats360_message_log_views.xml",
+      "views/crm_lead_views.xml",
+      "views/res_config_settings_views.xml"
+    ],
+    "scheduled_action": "whats360.message.log._cron_retry_failed, every 15 minutes, max 3 attempts",
+    "settings_parameters": [
+      "whats360.enabled",
+      "whats360.instance_id",
+      "whats360.token",
+      "whats360.api_url",
+      "whats360.message_template"
+    ]
+  },
+  "external_api": [
+    {
+      "method": "GET",
+      "url": "https://whats360.live/api/v1/send-text",
+      "parameters": ["token", "instance_id", "jid", "msg"],
+      "purpose": "sends the WhatsApp message"
+    },
+    {
+      "method": "GET",
+      "url": "https://whats360.live/api/v1/instances/status",
+      "parameters": ["token", "instance_id"],
+      "purpose": "Test connection button"
+    }
+  ],
+  "data_leaving_odoo": ["customer name", "customer phone", "rendered message"],
+  "documentation": {
+    "in_module": "whats360_order_alerts/doc/index.rst",
+    "listing_page": "whats360_order_alerts/static/description/index.html",
+    "readme": "README.md",
+    "guides": ["docs/en.md", "docs/ar.md"],
+    "listing_copy": "docs/listing.md",
+    "publish_log": "docs/publish-log.md",
+    "support_contact": "docs/support-contact.md"
+  },
+  "verification": {
+    "install": "odoo 19.0 source build, PostgreSQL 16, -i whats360_order_alerts: registry loaded, no error",
+    "tests": {"count": 8, "result": "0 failed, 0 error(s) of 8 tests", "mock_api": true},
+    "live_send_check": "lead creation produced GET /api/v1/send-text with jid 201030741766@s.whatsapp.net, log row Sent HTTP 200",
+    "screenshots": ["main_screenshot.png", "screenshot_settings.png", "screenshot_log.png"]
+  },
+  "status": {
+    "built": true,
+    "tested_locally": true,
+    "uploaded_to_apps_odoo_com": false,
+    "odoo_account_created": false,
+    "repository_pushed": false,
+    "open_items": ["push whats360-api/whats360-odoo-plugin branch 19.0", "user review of the listing", "apps.odoo.com submission after approval"]
+  },
+  "generated_at": "2026-12-16"
+}

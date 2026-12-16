@@ -1,0 +1,4 @@
+#!/bin/sh
+# Enable with: git config core.hooksPath .githooks
+# The banned list is read from the BANNED_NUMBERS env var or PII_BANNED_FILE.
+exec "$(dirname "$0")/../scripts/pii-guard.sh"

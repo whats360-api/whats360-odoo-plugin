@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_whats360_message_log_tree" model="ir.ui.view">
+        <field name="name">whats360.message.log.tree</field>
+        <field name="model">whats360.message.log</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Messages" create="false" edit="false">
+                <field name="name"/>
+                <field name="create_date" string="Created on"/>
+                <field name="lead_id"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'sent'"
+                       decoration-danger="state == 'failed'"/>
+                <field name="http_status" optional="hide"/>
+                <field name="attempt_count" optional="show"/>
+                <field name="last_attempt" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_whats360_message_log_form" model="ir.ui.view">
+        <field name="name">whats360.message.log.form</field>
+        <field name="model">whats360.message.log</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Message" create="false" edit="false">
+                <header>
+                    <button name="action_retry" type="object" string="Send again"
+                            class="btn-primary" invisible="state == 'sent'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="sent,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Delivery">
+                            <field name="lead_id"/>
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="jid"/>
+                            <field name="http_status"/>
+                            <field name="attempt_count"/>
+                            <field name="last_attempt"/>
+                            <field name="api_url"/>
+                        </group>
+                        <group string="Message">
+                            <field name="message" nolabel="1"/>
+                        </group>
+                    </group>
+                    <group string="API response">
+                        <field name="response" nolabel="1"/>
+                        <field name="error" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_whats360_message_log_search" model="ir.ui.view">
+        <field name="name">whats360.message.log.search</field>
+        <field name="model">whats360.message.log</field>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Messages">
+                <field name="name"/>
+                <field name="lead_id"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <filter name="filter_sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="filter_today" string="Today"
+                        domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_lead" string="Lead" context="{'group_by': 'lead_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_whats360_message_log" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">whats360.message.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_whats360_message_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No WhatsApp message yet</p>
+            <p>Messages appear here when a lead or opportunity is created and
+               Whats360 is configured in Settings.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_whats360_root" name="Whats360"
+              parent="base.menu_administration" sequence="90"
+              groups="base.group_system"/>
+    <menuitem id="menu_whats360_message_log" name="WhatsApp Messages"
+              parent="menu_whats360_root" action="action_whats360_message_log"
+              sequence="20"/>
+
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_whats360_message_log_user,whats360.message.log user,model_whats360_message_log,sales_team.group_sale_salesman,1,1,1,0
+access_whats360_message_log_manager,whats360.message.log manager,model_whats360_message_log,sales_team.group_sale_manager,1,1,1,1
+access_whats360_message_log_system,whats360.message.log system,model_whats360_message_log,base.group_system,1,1,1,1

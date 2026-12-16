@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="whats360_help_page" name="Whats360 Order Alerts - Help">
+        <t t-call="web.layout">
+            <t t-set="title">Whats360 Order Alerts - Help</t>
+            <div class="container py-4" style="max-width:900px;">
+                <h1 class="mb-1">Whats360 Order Alerts</h1>
+                <p class="text-muted mb-4">
+                    Send a WhatsApp message from your own Whats360 account when a lead or
+                    opportunity is created. Module version 19.0.1.0.0.
+                </p>
+
+                <h3>1. Configure</h3>
+                <ol>
+                    <li>Open <b>Settings &gt; Whats360 &gt; Settings</b>.</li>
+                    <li>Tick <b>Order alerts</b>.</li>
+                    <li>Paste the <b>Instance ID</b> and the <b>API token</b> of your Whats360 account.</li>
+                    <li>Click <b>Test connection</b> (calls <code>GET /instances/status</code>).</li>
+                    <li>Adjust the <b>Template</b> if needed, then save.</li>
+                </ol>
+
+                <h3>2. Message template</h3>
+                <table class="table table-sm">
+                    <thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>{contact_name}</code></td><td>Customer name on the lead</td></tr>
+                        <tr><td><code>{company_name}</code></td><td>Customer company, or the customer name</td></tr>
+                        <tr><td><code>{lead_name}</code></td><td>Lead or opportunity title</td></tr>
+                        <tr><td><code>{user_name}</code></td><td>Salesperson assigned to the lead</td></tr>
+                        <tr><td><code>{phone}</code></td><td>Phone number used for the send</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>3. Delivery log</h3>
+                <p>
+                    <b>Settings &gt; Whats360 &gt; WhatsApp Messages</b> stores every attempt with the
+                    HTTP status, the API response and the error. Use <b>Send again</b> to retry a
+                    failed message. A scheduled action retries failed messages every 15 minutes,
+                    at most three attempts per message. The API token is masked before anything is
+                    written to the log.
+                </p>
+
+                <h3>4. Phone numbers</h3>
+                <p>
+                    The number comes from the customer's phone, then from the lead's own phone
+                    field. Spaces, dashes, brackets and a leading <code>+</code> or <code>00</code>
+                    are removed; fewer than eight digits is refused and the log records why.
+                </p>
+
+                <h3>5. Privacy</h3>
+                <p>
+                    When an alert is sent, the customer name, the phone number and the rendered
+                    message are sent over HTTPS to the Whats360 API. The API token is stored in the
+                    database parameter <code>whats360.token</code> and is sent only to the API base
+                    URL configured here. Nothing else is collected or sent.
+                </p>
+
+                <h3>6. Support</h3>
+                <p>
+                    Email <a href="mailto:info@whats360.live">info@whats360.live</a> - WhatsApp
+                    +20 103 074 1766 - whats360.live
+                </p>
+
+                <hr/>
+                <h2 dir="rtl" style="text-align:right;">الدليل بالعربي</h2>
+                <div dir="rtl" style="text-align:right;">
+                    <h4>١. الإعداد</h4>
+                    <ol>
+                        <li>افتح <b>الإعدادات &gt; Whats360 &gt; الإعدادات</b>.</li>
+                        <li>فعّل <b>تنبيهات الطلبات</b>.</li>
+                        <li>الصق <b>Instance ID</b> و<b>التوكن</b> بتاع حساب Whats360.</li>
+                        <li>اضغط <b>اختبار الاتصال</b> (بينادي <code>GET /instances/status</code>).</li>
+                        <li>عدّل <b>القالب</b> لو محتاج، وبعدين احفظ.</li>
+                    </ol>
+                    <h4>٢. متغيّرات القالب</h4>
+                    <p>
+                        <code>{contact_name}</code> اسم العميل، <code>{company_name}</code> شركة العميل،
+                        <code>{lead_name}</code> عنوان الفرصة، <code>{user_name}</code> مسؤول البيع،
+                        <code>{phone}</code> الرقم اللي اتبعت عليه.
+                    </p>
+                    <h4>٣. سجل الرسائل</h4>
+                    <p>
+                        من <b>الإعدادات &gt; Whats360 &gt; رسائل واتساب</b> تشوف كل محاولة بكود HTTP
+                        ورد الـAPI والخطأ، وفيه زر <b>إرسال مرة أخرى</b>. فيه مهمة مجدولة بتعيد
+                        المحاولة كل ١٥ دقيقة بحد ٣ محاولات. التوكن بيتشال قبل أي تخزين.
+                    </p>
+                    <h4>٤. الأرقام</h4>
+                    <p>
+                        الرقم بياخده من رقم العميل، وبعده من رقم الفرصة نفسها. بيتشال منه المسافات
+                        والشرطات والبادئة <code>+</code> أو <code>00</code>، وأي رقم أقل من ٨ أرقام
+                        بيترفض ويتسجل السبب.
+                    </p>
+                    <h4>٥. الخصوصية</h4>
+                    <p>
+                        لما الرسالة تتبعت، اسم العميل ورقمه ونص الرسالة بيروحوا للـAPI عبر HTTPS.
+                        التوكن متخزن في إعداد النظام <code>whats360.token</code> وبيتبعت للـAPI URL
+                        المضبوط هنا بس. مفيش أي حاجة تانية بتتجمع أو بتتبعت.
+                    </p>
+                    <h4>٦. الدعم</h4>
+                    <p>
+                        info@whats360.live - واتساب ‎+20 103 074 1766 - whats360.live
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

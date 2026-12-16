@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_whats360" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.whats360</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Whats360" string="Whats360" name="whats360_order_alerts"
+                     groups="base.group_system">
+                    <block title="Whats360 account" id="whats360_account">
+                        <setting id="whats360_enabled_setting" string="Order alerts"
+                                 help="Send a WhatsApp message when a lead or opportunity is created.">
+                            <field name="whats360_enabled"/>
+                            <div class="text-muted">
+                                Messages are sent from your own Whats360 account. Nothing is sent
+                                until the instance ID and API token below are saved.
+                            </div>
+                        </setting>
+                        <setting id="whats360_instance_setting" string="Instance ID"
+                                 help="The WhatsApp device that sends the message, as shown on the Whats360 Developers page.">
+                            <field name="whats360_instance_id" placeholder="e.g. whats360user"/>
+                        </setting>
+                        <setting id="whats360_token_setting" string="API token"
+                                 help="The API token of your Whats360 account. It is stored in the database parameter whats360.token.">
+                            <field name="whats360_token" password="True" placeholder="Paste your API token"/>
+                        </setting>
+                        <setting id="whats360_test_setting" string="Test connection"
+                                 help="Ask the Whats360 API for the status of this instance.">
+                            <button name="action_whats360_test_connection" type="object"
+                                    string="Test connection" icon="fa-plug" class="btn-link"/>
+                        </setting>
+                    </block>
+                    <block title="Message" id="whats360_message_block">
+                        <setting id="whats360_template_setting" string="Template"
+                                 help="Placeholders: {contact_name}, {company_name}, {lead_name}, {user_name}, {phone}.">
+                            <field name="whats360_message_template"/>
+                        </setting>
+                    </block>
+                    <block title="Help" id="whats360_help_block">
+                        <setting id="whats360_help_setting" string="Module guide"
+                                 help="Open the guide that ships with the module: configuration, placeholders, delivery log, privacy.">
+                            <a href="/whats360/help" target="_blank" class="btn btn-link" role="button">
+                                <i class="fa fa-question-circle"/> Open the guide
+                            </a>
+                        </setting>
+                    </block>
+                    <block title="Advanced" id="whats360_advanced_block">
+                        <setting id="whats360_api_url_setting" string="API base URL"
+                                 help="Keep the default unless Whats360 support asks you to change it.">
+                            <field name="whats360_api_url"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_whats360_config" model="ir.actions.act_window">
+        <field name="name">Whats360</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'whats360_order_alerts'}</field>
+    </record>
+
+    <menuitem id="menu_whats360_config" name="Settings"
+              parent="menu_whats360_root" action="action_whats360_config"
+              sequence="10"/>
+
+</odoo>

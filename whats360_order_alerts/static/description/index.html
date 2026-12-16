@@ -1,0 +1,153 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0b7d6f;">Whats360 Order Alerts</h2>
+        <h3 class="oe_slogan">A WhatsApp message to the customer, the moment a lead arrives</h3>
+        <p class="oe_mt32" style="text-align:center;">
+            When a lead or an opportunity is created in Odoo CRM, this module sends a WhatsApp
+            message to the customer from your own Whats360 account, then records the delivery
+            result on the lead.
+        </p>
+        <p style="text-align:center;">
+            <span class="badge badge-pill badge-light">Odoo 19</span>
+            <span class="badge badge-pill badge-light">Community and Enterprise</span>
+            <span class="badge badge-pill badge-light">Free</span>
+        </p>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">What it does</h3>
+        <div class="oe_span6">
+            <ul>
+                <li>Sends a WhatsApp text through the Whats360 API when a lead or opportunity is created.</li>
+                <li>Uses your own Whats360 instance and token. Nothing is sent until you save them.</li>
+                <li>Fills the message from a template: customer name, company, lead title, salesperson, phone.</li>
+                <li>Writes the result to a delivery log: HTTP status, API response, error, number of attempts.</li>
+                <li>Retries failed messages from the log, or automatically every 15 minutes.</li>
+                <li>Adds a WhatsApp counter on the lead form that opens its messages.</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <img class="img img-fluid" src="main_screenshot.png" alt="WhatsApp counter on a lead"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">How it works</h3>
+        <ol>
+            <li>A lead or opportunity is created, by the website form, an import or a user.</li>
+            <li>The module takes the customer's phone, and falls back to the lead's own phone field.</li>
+            <li>It renders the template and calls <code>GET /api/v1/send-text</code> on the Whats360 API.</li>
+            <li>The answer is stored on the lead's WhatsApp log, so anyone can see whether the message went out.</li>
+        </ol>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Configuration</h3>
+        <div class="oe_span6">
+            <p>Everything is on one screen: <em>Settings &gt; Whats360 &gt; Settings</em>.</p>
+            <ul>
+                <li><strong>Order alerts</strong>: the switch that turns sending on.</li>
+                <li><strong>Instance ID</strong>: the WhatsApp device that sends the message.</li>
+                <li><strong>API token</strong>: the token of your Whats360 account, stored hidden.</li>
+                <li><strong>Test connection</strong>: checks the two values against the API before you rely on them.</li>
+                <li><strong>Template</strong>: the text of the message, with placeholders.</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <img class="img img-fluid" src="screenshot_settings.png" alt="Whats360 settings in Odoo"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">The delivery log</h3>
+        <div class="oe_span6">
+            <img class="img img-fluid" src="screenshot_log.png" alt="WhatsApp message log"/>
+        </div>
+        <div class="oe_span6">
+            <p>
+                <em>Settings &gt; Whats360 &gt; WhatsApp Messages</em> lists every attempt with its status,
+                the phone number, the HTTP status and the API answer. A failed message shows the error and
+                a <strong>Send again</strong> button.
+            </p>
+            <p>
+                The log never stores the API token: it is masked before anything is written.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Message placeholders</h3>
+        <table class="table table-sm" style="max-width:640px;margin:0 auto;">
+            <thead><tr><th>Placeholder</th><th>Replaced by</th></tr></thead>
+            <tbody>
+                <tr><td><code>{contact_name}</code></td><td>Customer name on the lead</td></tr>
+                <tr><td><code>{company_name}</code></td><td>Customer company, or the customer name</td></tr>
+                <tr><td><code>{lead_name}</code></td><td>Lead or opportunity title</td></tr>
+                <tr><td><code>{user_name}</code></td><td>Salesperson assigned to the lead</td></tr>
+                <tr><td><code>{phone}</code></td><td>Phone number used for the send</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Requirements</h3>
+        <ul>
+            <li>Odoo 19, Community or Enterprise, with the CRM app installed.</li>
+            <li>A Whats360 account (<strong>whats360.live</strong>) with a connected WhatsApp device.</li>
+            <li>An API token and an instance ID from the Whats360 Developers page.</li>
+            <li>Outbound HTTPS access from your Odoo server to the Whats360 API.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Data and privacy</h3>
+        <p>
+            This module is a connector to a service you already subscribe to. It is not an activation
+            key and it does not create a Whats360 account. When an alert is sent, the customer name,
+            the phone number and the rendered message leave your Odoo database and are sent over HTTPS
+            to the Whats360 API, because that is the only way to deliver a WhatsApp message. The API
+            token is stored in the Odoo database (system parameter <code>whats360.token</code>), is
+            visible only to administrators, and is sent only to the API base URL configured in the
+            settings. The module collects nothing else, sends nothing anywhere else, and stores no
+            third-party analytics or telemetry.
+        </p>
+        <p>
+            Whats360 processes the message data as the messaging provider. The privacy policy that
+            covers that processing is available from Whats360 on request at
+            <a href="mailto:info@whats360.live">info@whats360.live</a>.
+        </p>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Support</h3>
+        <p style="text-align:center;">
+            Email: <a href="mailto:info@whats360.live">info@whats360.live</a><br/>
+            WhatsApp: +20 103 074 1766<br/>
+            Website: whats360.live
+        </p>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <p style="text-align:center;font-size:12px;">
+            Whats360 Order Alerts is published under the Odoo Proprietary License v1.0 (OPL-1).
+        </p>
+    </div>
+</section>

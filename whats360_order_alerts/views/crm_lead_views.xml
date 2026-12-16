@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_lead_view_form_whats360" model="ir.ui.view">
+        <field name="name">crm.lead.form.whats360</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_whats360_logs" type="object"
+                        class="oe_stat_button" icon="fa-whatsapp"
+                        invisible="whats360_log_count == 0">
+                    <field name="whats360_log_count" widget="statinfo" string="WhatsApp"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
