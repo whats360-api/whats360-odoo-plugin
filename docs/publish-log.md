@@ -89,12 +89,15 @@ main_screenshot.png first so it stays the store cover.
 ### Store gallery fix
 
 The four documentation screenshots were first published under static/description/docs/.
-The store scan copied the files to its CDN but the public module page only rendered the three
-screenshots sitting at the top level of static/description/, so the gallery showed three images
-instead of seven.
+The store scan copied the files to its CDN but the public module page did not show them: the
+page renders the images referenced from static/description/index.html, and that file only had
+the three original screenshots. The manifest `images` key picks the store cover, it does not
+add images to the page body.
 
-Moved them to the top level of static/description/ and renamed them to match the existing
-screenshot_*.png pattern:
+Fix, in one commit:
+
+- Moved the four screenshots to the top level of static/description/ and renamed them to match
+  the existing screenshot_*.png pattern:
 
 | Old | New |
 | --- | --- |
@@ -103,10 +106,12 @@ screenshot_*.png pattern:
 | static/description/docs/log-retry.png | static/description/screenshot_log_retry.png |
 | static/description/docs/help-page.png | static/description/screenshot_help.png |
 
-The eight documentation pages that embed these images (docs/en/, docs/ar/) point at the new
-paths, and the manifest `images` list was updated in the same commit. The repository was then
-scanned again on apps.odoo.com and the public page checked visually: all seven screenshots
-appear in the gallery.
+- Added a Screenshots section to static/description/index.html that embeds the four new
+  screenshots with captions, so the public module page shows all seven images.
+- Pointed the eight documentation pages that embed these images (docs/en/, docs/ar/) at the
+  new paths, and updated the manifest `images` list in the same commit.
+
+The repository was scanned again on apps.odoo.com and the public page checked visually.
 
 ### Still open
 
