@@ -70,6 +70,22 @@ else). Runs #1 and #2 failed because the secret did not exist yet; runs #3 and #
 6ff00da completed successfully. `scripts/pii-guard.sh` and `.githooks/pre-commit` do the same
 check before a commit; enable the hook with `git config core.hooksPath .githooks`.
 
+### Documentation set
+
+| Item | Where |
+| --- | --- |
+| One page per screen, English | docs/en/ (8 pages) |
+| One page per screen, Arabic | docs/ar/ (8 pages) |
+| Documentation index | docs/README.md |
+| Quick start guides | docs/en.md, docs/ar.md |
+| Store description | whats360_order_alerts/static/description/index.html |
+| Module reference (Documentation tab) | whats360_order_alerts/doc/index.rst |
+| In-app guide | /whats360/help |
+| Screenshots | static/description/ (3) and static/description/docs/ (4) |
+
+Written in commit ce0d004. The manifest `images` key lists all seven screenshots, with
+main_screenshot.png first so it stays the store cover.
+
 ### Still open
 
 - Account address still the default "Charlotte, United States"; changing it to Egypt needs the
