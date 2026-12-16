@@ -111,7 +111,11 @@ Fix, in one commit:
 - Pointed the eight documentation pages that embed these images (docs/en/, docs/ar/) at the
   new paths, and updated the manifest `images` list in the same commit.
 
-The repository was scanned again on apps.odoo.com and the public page checked visually.
+Written in commits b991501 (move and rename) and 9058702 (the Screenshots section in
+static/description/index.html). The repository was scanned again on apps.odoo.com at 13:08 EET
+and the public page checked visually: the gallery shows the three original screenshots and the
+description shows the four new ones, seven images in total on
+https://apps.odoo.com/apps/modules/19.0/whats360_order_alerts
 
 ### Still open
 
