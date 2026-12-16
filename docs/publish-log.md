@@ -74,8 +74,9 @@ check before a commit; enable the hook with `git config core.hooksPath .githooks
 
 - Account address still the default "Charlotte, United States"; changing it to Egypt needs the
   real business address fields (phone, city, street, zip).
-- The cover image on the store page is the settings screenshot (first entry in the manifest
-  `images`); reorder if the lead-form screenshot should be the cover.
+- Cover image: the manifest `images` order was changed in commit a593711 so that
+  `main_screenshot.png` (the lead form with the WhatsApp counter) is the store cover. The
+  repository was scanned again at 12:46 EET and the public page now shows that screenshot first.
 
 ### Secrets map
 
