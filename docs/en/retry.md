@@ -1,6 +1,6 @@
 # Send again and the scheduled retry
 
-![Send again button](../../whats360_order_alerts/static/description/docs/log-retry.png)
+![Send again button](../../whats360_order_alerts/static/description/screenshot_log_retry.png)
 
 ## What it is
 

@@ -1,6 +1,6 @@
 # Test connection
 
-![Test connection notification](../../whats360_order_alerts/static/description/docs/test-connection.png)
+![Test connection notification](../../whats360_order_alerts/static/description/screenshot_test_connection.png)
 
 ## What it is
 

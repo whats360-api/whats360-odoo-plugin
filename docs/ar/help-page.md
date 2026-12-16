@@ -1,6 +1,6 @@
 # الدليل جوه أودو (/whats360/help)
 
-![صفحة الدليل](../../whats360_order_alerts/static/description/docs/help-page.png)
+![صفحة الدليل](../../whats360_order_alerts/static/description/screenshot_help.png)
 
 ## إيه هي
 

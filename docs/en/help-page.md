@@ -1,6 +1,6 @@
 # The in-app guide (/whats360/help)
 
-![The in-app guide](../../whats360_order_alerts/static/description/docs/help-page.png)
+![The in-app guide](../../whats360_order_alerts/static/description/screenshot_help.png)
 
 ## What it is
 

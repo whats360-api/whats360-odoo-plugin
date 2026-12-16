@@ -1,6 +1,6 @@
 # Log record (form)
 
-![Log record](../../whats360_order_alerts/static/description/docs/log-form.png)
+![Log record](../../whats360_order_alerts/static/description/screenshot_log_form.png)
 
 ## What it is
 

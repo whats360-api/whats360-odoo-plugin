@@ -1,6 +1,6 @@
 # إعادة الإرسال والمهمة المجدولة
 
-![زرار إرسال مرة أخرى](../../whats360_order_alerts/static/description/docs/log-retry.png)
+![زرار إرسال مرة أخرى](../../whats360_order_alerts/static/description/screenshot_log_retry.png)
 
 ## إيه هو
 

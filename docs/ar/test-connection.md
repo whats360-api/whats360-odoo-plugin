@@ -1,6 +1,6 @@
 # اختبار الاتصال
 
-![إشعار اختبار الاتصال](../../whats360_order_alerts/static/description/docs/test-connection.png)
+![إشعار اختبار الاتصال](../../whats360_order_alerts/static/description/screenshot_test_connection.png)
 
 ## إيه هو
 

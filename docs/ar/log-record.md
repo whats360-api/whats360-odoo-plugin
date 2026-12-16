@@ -1,6 +1,6 @@
 # سجل الرسالة (الفورم)
 
-![فورم السجل](../../whats360_order_alerts/static/description/docs/log-form.png)
+![فورم السجل](../../whats360_order_alerts/static/description/screenshot_log_form.png)
 
 ## إيه هو
 

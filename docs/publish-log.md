@@ -81,10 +81,32 @@ check before a commit; enable the hook with `git config core.hooksPath .githooks
 | Store description | whats360_order_alerts/static/description/index.html |
 | Module reference (Documentation tab) | whats360_order_alerts/doc/index.rst |
 | In-app guide | /whats360/help |
-| Screenshots | static/description/ (3) and static/description/docs/ (4) |
+| Screenshots | static/description/ (7, all at the top level so the store gallery shows them) |
 
 Written in commit ce0d004. The manifest `images` key lists all seven screenshots, with
 main_screenshot.png first so it stays the store cover.
+
+### Store gallery fix
+
+The four documentation screenshots were first published under static/description/docs/.
+The store scan copied the files to its CDN but the public module page only rendered the three
+screenshots sitting at the top level of static/description/, so the gallery showed three images
+instead of seven.
+
+Moved them to the top level of static/description/ and renamed them to match the existing
+screenshot_*.png pattern:
+
+| Old | New |
+| --- | --- |
+| static/description/docs/test-connection.png | static/description/screenshot_test_connection.png |
+| static/description/docs/log-form.png | static/description/screenshot_log_form.png |
+| static/description/docs/log-retry.png | static/description/screenshot_log_retry.png |
+| static/description/docs/help-page.png | static/description/screenshot_help.png |
+
+The eight documentation pages that embed these images (docs/en/, docs/ar/) point at the new
+paths, and the manifest `images` list was updated in the same commit. The repository was then
+scanned again on apps.odoo.com and the public page checked visually: all seven screenshots
+appear in the gallery.
 
 ### Still open
 
