@@ -4,13 +4,42 @@ WhatsApp alerts for Odoo CRM: when a lead or opportunity is created, the module 
 WhatsApp text to the customer through the merchant's own Whats360 account, and records the
 delivery result on the lead.
 
+![The WhatsApp counter on a lead](whats360_order_alerts/static/description/main_screenshot.png)
+
 - Module: `whats360_order_alerts`
 - Platform: Odoo 19 (Community and Enterprise)
 - License: OPL-1 (proprietary, free of charge)
 - Vendor: Whats360, https://whats360.live
+- Store page: https://apps.odoo.com/apps/modules/19.0/whats360_order_alerts
 - Repository layout: one branch per Odoo series (`19.0`, then `20.0`)
 
-## What it does
+## Contents
+
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Configure](#configure)
+- [Documentation, one page per screen](#documentation-one-page-per-screen)
+- [Delivery log and retries](#delivery-log-and-retries)
+- [Data and privacy](#data-and-privacy)
+- [Tests](#tests)
+- [FAQ](#faq)
+- [Repository layout](#repository-layout)
+- [Support](#support)
+
+## Features
+
+- Sends a WhatsApp text through the Whats360 API when a lead or opportunity is created.
+- Uses your own Whats360 instance and token. Nothing is sent until you save them.
+- Fills the message from a template: customer name, company, lead title, salesperson, phone.
+- Writes the result to a delivery log: HTTP status, API response, error, number of attempts.
+- Retries failed messages from the log, or automatically every 15 minutes, three attempts each.
+- Adds a WhatsApp counter on the lead form that opens that lead's messages.
+- Ships an in-app guide at `/whats360/help`, in English and Arabic.
+- Hides the API token everywhere: masked in the UI, masked before anything is logged.
+
+## How it works
 
 1. A lead or opportunity is created in Odoo CRM.
 2. The module reads the customer phone (customer phone, then the lead's own phone field).
@@ -39,19 +68,40 @@ odoo-bin -d YOUR_DB -i whats360_order_alerts --stop-after-init
 
 ## Configure
 
-1. Settings > Whats360 > Settings.
+1. **Settings > Whats360 > Settings**.
 2. Tick **Order alerts**.
-3. Fill **Instance ID** and **API token**, click **Test connection** (calls `GET /instances/status`).
-4. Adjust the **Template** if needed, then Save.
+3. Fill **Instance ID** and **API token**, then click **Test connection**.
+4. Adjust the **Template** if needed, and save.
 
-Placeholders: `{contact_name}`, `{company_name}`, `{lead_name}`, `{user_name}`, `{phone}`.
+Step by step, with screenshots: [docs/en/settings.md](docs/en/settings.md) and
+[docs/en/test-connection.md](docs/en/test-connection.md).
 
-## Delivery log
+## Documentation, one page per screen
 
-Settings > Whats360 > WhatsApp Messages. Every attempt is stored with the HTTP status, the API
+| Screen or action | English | العربية |
+| --- | --- | --- |
+| Settings | [settings.md](docs/en/settings.md) | [settings.md](docs/ar/settings.md) |
+| Test connection | [test-connection.md](docs/en/test-connection.md) | [test-connection.md](docs/ar/test-connection.md) |
+| Template and placeholders | [message-template.md](docs/en/message-template.md) | [message-template.md](docs/ar/message-template.md) |
+| Message log list | [message-log.md](docs/en/message-log.md) | [message-log.md](docs/ar/message-log.md) |
+| Log record form | [log-record.md](docs/en/log-record.md) | [log-record.md](docs/ar/log-record.md) |
+| Send again and the scheduled retry | [retry.md](docs/en/retry.md) | [retry.md](docs/ar/retry.md) |
+| Lead form counter | [lead-counter.md](docs/en/lead-counter.md) | [lead-counter.md](docs/ar/lead-counter.md) |
+| In-app guide `/whats360/help` | [help-page.md](docs/en/help-page.md) | [help-page.md](docs/ar/help-page.md) |
+
+Full index: [docs/README.md](docs/README.md). Quick start in one file:
+[docs/en.md](docs/en.md) and [docs/ar.md](docs/ar.md). Module reference for the store:
+[whats360_order_alerts/doc/index.rst](whats360_order_alerts/doc/index.rst).
+
+## Delivery log and retries
+
+**Settings > Whats360 > WhatsApp Messages** stores every attempt with the HTTP status, the API
 response and the error. A failed message can be sent again from its form; a scheduled action
-retries failed messages every 15 minutes, up to three attempts per message. The API token is
+retries failed messages every 15 minutes, at most three attempts per message. The API token is
 never written to the log.
+
+Details: [docs/en/message-log.md](docs/en/message-log.md), [docs/en/log-record.md](docs/en/log-record.md),
+[docs/en/retry.md](docs/en/retry.md).
 
 ## Data and privacy
 
@@ -75,18 +125,45 @@ Eight tests cover phone normalisation, the exact request shape, a send triggered
 creation, a lead without a phone, the disabled switch, missing credentials, a manual retry, and
 the retry limit.
 
+## FAQ
+
+**Do I need an activation key?**
+No. You need a Whats360 account with an API token and an instance ID. The module does not create
+an account and does not phone home.
+
+**Will it work on Odoo Online?**
+No. Odoo Online does not run third-party modules that contain Python. Use Odoo Community,
+Odoo Enterprise or Odoo.sh.
+
+**What happens if the API is down?**
+The lead is still created. The attempt is stored as Failed with the reason, and the scheduled
+action retries it up to three times.
+
+**Can I change the message?**
+Yes, in the settings. Use the five placeholders listed in
+[docs/en/message-template.md](docs/en/message-template.md).
+
+**Where is the token stored?**
+In the system parameter `whats360.token`, visible to administrators only. It is masked before
+anything is written to the log.
+
 ## Repository layout
 
 ```
 whats360_order_alerts/   the module (manifest, models, views, data, tests, doc/index.rst)
-docs/en.md               user guide, English
-docs/ar.md               user guide, Arabic
+docs/README.md           documentation index, English and Arabic
+docs/en/                 one page per screen, English
+docs/ar/                 one page per screen, Arabic
+docs/en.md, docs/ar.md   quick start guides
 docs/listing.md          the store listing copy
 docs/publish-log.md      what was published where, and what is still open
 docs/support-contact.md  support channels
 entity.json              machine-readable summary of this release
+SECURITY.md              the rules enforced by the pii-guard check
+scripts/, .githooks/     the guard that blocks a banned personal number
+dist/                    the module zip and the entity zip
 ```
 
 ## Support
 
-info@whats360.live - WhatsApp +20 103 074 1766
+info@whats360.live — WhatsApp +20 103 074 1766 — https://whats360.live

@@ -1,3 +1,5 @@
+> Per-screen pages: see the [documentation index](README.md). This file is the quick start.
+
 # Whats360 Order Alerts for Odoo 19 - user guide
 
 ## 1. Before you start
